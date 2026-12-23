@@ -38,5 +38,4 @@ Mirzaei et al., *Scanning Trojaned Models Using Out-of-Distribution Samples*,
 NeurIPS 2024. [Authors' implementation](https://github.com/rohban-lab/TRODO).
 This standalone implementation follows the GBD adaptation with simplified
 transforms, shared random starts and a separate calibration group. It covers
-the single-transform pixel-space variant only. Upstream redistribution
-terms remain unconfirmed.
+the single-transform pixel-space variant only. The maintainer authorized publication of this standalone adaptation. The cited upstream repository did not provide an explicit license when checked; no upstream license or additional licensing grant is asserted.

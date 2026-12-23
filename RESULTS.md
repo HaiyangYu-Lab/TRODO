@@ -29,3 +29,23 @@ Earlier GBD pixel-space runs with 256 probes and ten models per class
 reported .99 and .51 AUROC respectively. Different checkpoints, fewer
 probes and explicitly shared random starts limit comparison. These two
 conditions were chosen to include both strong and weak historical results.
+
+## Follow-up: probe budget and optimization space
+
+On a separate paired test with eight benign models and eight positive models per
+condition, the released 64-probe pixel-space baseline and a source-style 256-probe
+bank (also changing the mix pool) gave these model AUROCs and false-positive counts:
+
+| Configuration | WaNet AUROC | SIG AUROC | Benign FP / 8 |
+|---|---:|---:|---:|
+| 64 probes, pixel baseline | .7344 | .6563 | 1 |
+| 256 probes, pixel bank | .7969 | .5156 | 5 |
+| 256 probes, normalized optimization | .4375 | .2500 | 4 |
+
+The thresholds were estimated on a separate benign group. No polarity reversal or
+test-driven configuration selection was applied. A deterministic recheck of 152
+optimization blocks matched the upstream routine; an earlier intermittent
+numerical discrepancy could not be reproduced. More probes did not reliably
+improve detection and increased false positives; the shipped 64-probe pixel-space
+configuration is retained. The follow-up used a private fixed-partition harness;
+exact reproduction requires the private models and probes.
